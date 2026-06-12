@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Gowtham Vijay - Mechanical Engineer & Web Developer.">
+    <title>Gowtham Vijay | Home</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --accent-color: #d69e2e;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--accent-color);
+            color: #000;
+            padding: 1rem;
+            z-index: 2000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid #000;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        .logo {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            outline: 2px solid var(--accent-color);
+        }
+        .nav-links a.active {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(43, 108, 176, 0.85)), url('https://picsum.photos/id/192/1200/600') no-repeat center center/cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+        }
+        .hero h1 {
+            font-size: 3.5vw;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.5vw;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Main Content & Featured Projects */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+        .featured-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 350px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        .project-info p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        .btn:hover, .btn:focus {
+            background-color: var(--primary-color);
+            outline: 2px solid var(--accent-color);
+        }
+
+        /* Fixed Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 0.8rem 1.2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 999;
+            transition: background-color 0.3s;
+        }
+        .back-to-top:hover, .back-to-top:focus {
+            background-color: var(--accent-color);
+            color: #000000;
+            outline: 2px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        .footer-links {
+            margin-top: 1rem;
+        }
+        .footer-links a {
+            color: #cbd5e0;
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+        .footer-links a:hover, .footer-links a:focus {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            .nav-links li {
+                margin: 0;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .featured-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav>
+            <div class="logo">Gowtham Vijay</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <img src="https://picsum.photos/id/56/150/150" alt="Gowtham Vijay Profile Image" class="hero-img">
+        <h1>Gowtham Vijay</h1>
+        <p>Mechanical Engineer & Web Developer</p>
+        <a href="projects.html" class="btn">View My Work</a>
+    </div>
+
+    <main id="main-content">
+        <section>
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="featured-grid">
+                
+                <article class="project-card">
+                    <img src="https://picsum.photos/id/0/350/200" alt="Laptop showing code on screen" class="project-img">
+                    <div class="project-info">
+                        <h3>Website Development</h3>
+                        <p>A specialized website developed for a high-performance product called Gmax Pro.</p>
+                        <a href="projects.html" class="btn">View Details</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <img src="https://picsum.photos/id/365/350/200" alt="Drafting table with engineering blueprints" class="project-img">
+                    <div class="project-info">
+                        <h3>CAD Designing</h3>
+                        <p>Designed clean, precise custom engineering systems and functional mechanical parts.</p>
+                        <a href="projects.html" class="btn">View Details</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <a href="#" class="back-to-top" aria-label="Back to Top">↑ Top</a>
+
+    <footer>
+        <p>&copy; 2026 Gowtham Vijay. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">About</a> | 
+            <a href="projects.html">Projects</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+</body>
+</html>

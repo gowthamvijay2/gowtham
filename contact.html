@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with Gowtham Vijay for projects, collaborations, and inquiries.">
+    <title>Contact Me | Gowtham Vijay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --accent-color: #d69e2e;
+            --error-outline: #e53e3e;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Accessibility Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--accent-color);
+            color: #000;
+            padding: 1rem;
+            z-index: 2000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid #000;
+        }
+
+        /* Sticky Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        .logo {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            outline: 2px solid var(--accent-color);
+        }
+        .nav-links a.active {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Layout Container Split Setup */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        .contact-layout {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+        .contact-info-panel {
+            flex: 1;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+        .contact-info-panel h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+        .contact-info-panel p {
+            margin-bottom: 1.2rem;
+        }
+        .contact-info-panel a {
+            color: #e2e8f0;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .contact-info-panel a:hover, .contact-info-panel a:focus {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        
+        /* Form Element Configurations Box Model Styling */
+        .form-container {
+            flex: 1.5;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.3);
+        }
+        
+        /* Radio and Checkbox Layout Tweaks */
+        .inline-group {
+            display: flex;
+            flex-direction: row;
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 0.25rem;
+        }
+        .inline-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .inline-option input {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: var(--secondary-color);
+        }
+
+        /* Buttons Control Panel */
+        .button-cluster {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn-submit {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover, .btn-submit:focus {
+            background-color: var(--primary-color);
+            outline: 2px solid var(--accent-color);
+        }
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: var(--text-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-reset:hover, .btn-reset:focus {
+            background-color: #cbd5e0;
+            outline: 2px solid var(--text-color);
+        }
+
+        /* Fixed Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 0.8rem 1.2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-weight: bold;
+            z-index: 999;
+        }
+        .back-to-top:hover, .back-to-top:focus {
+            background-color: var(--accent-color);
+            color: #000000;
+            outline: 2px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        .footer-links {
+            margin-top: 1rem;
+        }
+        .footer-links a {
+            color: #cbd5e0;
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+        .footer-links a:hover, .footer-links a:focus {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoint Matrix */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            .nav-links li {
+                margin: 0;
+            }
+            .contact-layout {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .button-cluster {
+                flex-direction: column;
+            }
+            .btn-submit, .btn-reset {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav>
+            <div class="logo">Gowtham Vijay</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <div class="contact-layout">
+            
+            <section class="contact-info-panel">
+                <h2>Connect Details</h2>
+                <p>Feel free to reach out for structural consulting, design challenges, or clean code integrations.</p>
+                <p><strong>Email:</strong><br> <a href="mailto:gowthamvijay2005@gmail.com">gowthamvijay2005@gmail.com</a></p>
+                <p><strong>LinkedIn:</strong><br> <a href="#" target="_blank" rel="noopener noreferrer">Gowtham Vijay LinkedIn</a></p>
+                <p><strong>GitHub:</strong><br> <a href="#" target="_blank" rel="noopener noreferrer">Gowtham Vijay GitHub</a></p>
+            </section>
+
+            <section class="form-container">
+                <form action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label inversion for="user-name">Full Name (Required)</label>
+                        <input class="form-control" type="text" id="user-name" name="name" required placeholder="Your Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-email">Email Address (Required)</label>
+                        <input class="form-control" type="email" id="user-email" name="email" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject-select">Reason for Contact</label>
+                        <select class="form-control" id="subject-select" name="subject">
+                            <option value="general">General Collaboration Inquiry</option>
+                            <option value="mechanical">Mechanical Design / CAD Request</option>
+                            <option value="web-dev">Web Development Project</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="preferred-contact-label">Preferred Contact Method</label>
+                        <div class="inline-group" role="radiogroup" aria-labelledby="preferred-contact-label">
+                            <label class="inline-option">
+                                <input type="radio" name="contact-preference" value="email" checked> Email
+                            </label>
+                            <label class="inline-option">
+                                <input type="radio" name="contact-preference" value="linkedin"> LinkedIn
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message-text">Message / Detailed Request</label>
+                        <textarea class="form-control" id="message-text" name="message" rows="5" placeholder="Write details here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="inline-option">
+                            <input type="checkbox" name="newsletter" value="subscribe"> Subscribe to technical progress newsletter updates.
+                        </label>
+                    </div>
+
+                    <div class="button-cluster">
+                        <button type="submit" class="btn-submit">Submit Message</button>
+                        <button type="reset" class="btn-reset">Reset Fields</button>
+                    </div>
+
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <a href="#" class="back-to-top" aria-label="Back to Top">↑ Top</a>
+
+    <footer>
+        <p>&copy; 2026 Gowtham Vijay. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">About</a> | 
+            <a href="projects.html">Projects</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+</body>
+</html>
